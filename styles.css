@@ -1084,3 +1084,101 @@ img, video, svg { max-width:100%; }
   .dashboard-nav { gap: 7px; }
   .dashboard-nav-item { min-height: 44px; padding: 9px 9px; font-size: .69rem; }
 }
+
+
+/* Mobile navigation refinement: compact links and secondary sign-out action. */
+@media (max-width: 760px) {
+  .dashboard-sidebar {
+    padding: 14px 16px 12px !important;
+    border-top: 1px solid #ece9f3 !important;
+    background: #fff !important;
+  }
+  .dashboard-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    max-width: 540px;
+    margin: 0 auto !important;
+  }
+  .dashboard-nav-item,
+  .dashboard-nav-item:last-child {
+    grid-column: auto !important;
+    justify-content: flex-start !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    border: 1px solid #eeebf4 !important;
+    border-radius: 9px !important;
+    background: #fbfaff !important;
+    color: #625d78 !important;
+    font-size: .71rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    box-shadow: none !important;
+  }
+  .dashboard-nav-item.active {
+    border-color: #dcd4f8 !important;
+    background: #f4f1ff !important;
+    color: #503bc0 !important;
+    box-shadow: inset 2px 0 0 #6851d8 !important;
+  }
+  .nav-symbol {
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    font-size: .88rem !important;
+    line-height: 1 !important;
+  }
+  .dashboard-sidebar > .sidebar-bottom {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    margin: 8px auto 0 !important;
+    padding: 7px 2px 0 !important;
+    max-width: 540px;
+    border-top: 1px solid #f0edf5 !important;
+  }
+  .dashboard-sidebar > .sidebar-bottom .sidebar-help {
+    display: none !important;
+  }
+  .dashboard-sidebar > .sidebar-bottom .signout-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 30px !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    color: #8a5965 !important;
+    font-size: .68rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    box-shadow: none !important;
+  }
+  .dashboard-sidebar > .sidebar-bottom .signout-button span {
+    font-size: .82rem !important;
+  }
+  .dashboard-sidebar > .sidebar-bottom .signout-button:hover,
+  .dashboard-sidebar > .sidebar-bottom .signout-button:focus-visible {
+    background: #fff5f6 !important;
+    color: #783448 !important;
+  }
+}
+@media (max-width: 390px) {
+  .dashboard-sidebar {
+    padding: 12px 12px 10px !important;
+  }
+  .dashboard-nav {
+    gap: 6px !important;
+  }
+  .dashboard-nav-item,
+  .dashboard-nav-item:last-child {
+    min-height: 38px !important;
+    padding: 7px 8px !important;
+    gap: 6px !important;
+    font-size: .67rem !important;
+  }
+}
