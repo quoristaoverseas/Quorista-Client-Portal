@@ -320,3 +320,130 @@ input, select, textarea { min-width:0; }
   opacity:.6;
   cursor:wait;
 }
+
+
+/* December mobile usability correction — restore dashboard navigation on phones
+   and make all client-facing workspaces fit narrow viewports. */
+@media (max-width: 760px) {
+  body.dashboard-active .hero {
+    min-height: 100svh;
+    padding: max(82px, calc(70px + env(safe-area-inset-top))) 0 22px;
+  }
+  body.dashboard-active .hero-inner { width: min(100% - 24px, 680px); }
+  .dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-height: 0;
+    border-radius: 16px;
+  }
+  /* The desktop sidebar becomes a compact, horizontally scrollable mobile nav. */
+  .dashboard-sidebar {
+    display: block !important;
+    min-width: 0;
+    padding: 9px 10px 8px;
+    border: 0;
+    border-bottom: 1px solid #ebe8f4;
+    background: #fff;
+  }
+  .dashboard-sidebar > .dashboard-brand,
+  .dashboard-sidebar > .sidebar-caption,
+  .dashboard-sidebar > .sidebar-bottom { display: none !important; }
+  .dashboard-nav {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 1px 5px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .dashboard-nav-item {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 42px;
+    padding: 9px 12px;
+    gap: 7px;
+    border: 1px solid #eeebf5;
+    border-radius: 10px;
+    white-space: nowrap;
+    font-size: .73rem;
+  }
+  .dashboard-nav-item.active {
+    border-color: #d9d0ff;
+    box-shadow: inset 0 -2px 0 var(--violet);
+  }
+  .nav-symbol { width: auto; font-size: .95rem; }
+  .dashboard-main { min-width: 0; padding: 15px 14px 22px; }
+  .dashboard-mobile-brand { margin-bottom: 17px; }
+  .dashboard-mobile-title { display: inline-flex; align-items: center; gap: 8px; }
+  .dashboard-mobile-title img { display: block; width: 112px; max-width: 38vw; }
+  .dashboard-mobile-title span { font-size: .62rem; letter-spacing: .08em; }
+  .dashboard-heading { gap: 10px; }
+  .dashboard-heading > div:first-child { min-width: 0; }
+  .dashboard-heading h2 { font-size: clamp(1.3rem, 5vw, 1.6rem); }
+  .dashboard-heading p { font-size: .76rem; }
+  .welcome-banner { min-height: 170px; padding: 21px 18px; }
+  .welcome-copy { max-width: 100%; padding-right: 8px; }
+  .welcome-copy h3 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+  .welcome-copy p { max-width: 100%; font-size: .76rem; }
+  .welcome-art { opacity: .2; }
+  .overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .overview-card { min-height: 132px; }
+  .section-heading { align-items: flex-start; }
+  .content-panel, .questionnaire-intro-card, .questionnaire-privacy-note,
+  .application-form-panel, .application-drafts { min-width: 0; max-width: 100%; }
+  .application-layout { grid-template-columns: minmax(0, 1fr); }
+  .application-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .application-step { min-width: 0; align-items: flex-start; }
+  .application-step > span:last-child { min-width: 0; }
+  .application-step strong, .application-step small { overflow-wrap: anywhere; }
+  .application-fields-grid, .application-review { grid-template-columns: minmax(0, 1fr) !important; }
+  .application-field-wide { grid-column: auto !important; }
+  .application-actions { min-width: 0; }
+  .application-actions button { min-width: 0; }
+  .application-success-card { max-height: calc(100svh - 32px); overflow-y: auto; }
+  .dashboard-footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 480px) {
+  body.dashboard-active .hero { padding-top: max(76px, calc(66px + env(safe-area-inset-top))); }
+  .dashboard-sidebar { padding-left: 7px; padding-right: 7px; }
+  .dashboard-nav { gap: 5px; }
+  .dashboard-nav-item { min-height: 40px; padding: 8px 10px; font-size: .69rem; }
+  .dashboard-main { padding-left: 11px; padding-right: 11px; }
+  .dashboard-mobile-brand { gap: 8px; }
+  .dashboard-mobile-title { gap: 6px; }
+  .dashboard-mobile-title img { width: 96px; }
+  .button-secondary { min-height: 40px; padding: 7px 10px; font-size: .68rem; }
+  .dashboard-eyebrow { font-size: .53rem; letter-spacing: .1em; }
+  .dashboard-heading h2 { font-size: 1.32rem; }
+  .secure-pill { flex: 0 0 27px; }
+  .welcome-banner { min-height: 160px; }
+  .overview-card { padding: 15px; }
+  .application-steps { gap: 6px; }
+  .application-step { padding: 9px 8px; gap: 7px; }
+  .step-number { flex-basis: 27px; width: 27px; height: 27px; }
+  .application-step strong { font-size: .66rem; }
+  .application-step small { font-size: .58rem; }
+  .application-form-panel, .application-drafts { padding: 14px 11px; }
+  .application-actions > div { grid-template-columns: minmax(0, 1fr); }
+  .questionnaire-intro-card, .questionnaire-privacy-note { padding: 17px 14px; }
+  .questionnaire-privacy-note { gap: 10px; }
+  .client-progress-card { padding: 14px; }
+  .progress-summary-grid, .university-update-grid { grid-template-columns: minmax(0, 1fr); }
+  .previous-cycle-heading { align-items: flex-start; }
+  .dashboard-footer { font-size: .6rem; line-height: 1.7; }
+}
+@media (max-width: 360px) {
+  body.dashboard-active .hero-inner { width: calc(100% - 18px); }
+  .dashboard-mobile-title img { width: 84px; }
+  .dashboard-mobile-title span { font-size: .56rem; }
+  .dashboard-nav-item { padding: 8px 8px; font-size: .65rem; }
+  .dashboard-heading h2 { font-size: 1.2rem; }
+  .secure-pill { display: none; }
+  .welcome-banner { padding: 18px 14px; }
+  .application-step { gap: 5px; }
+}
