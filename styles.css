@@ -1263,3 +1263,10 @@ img, video, svg { max-width:100%; }
     padding: 3px 9px !important;
   }
 }
+
+
+/* Security: the dashboard must stay hidden until authentication succeeds.
+   This higher-specificity rule overrides mobile .dashboard display declarations. */
+.dashboard.hidden {
+  display: none !important;
+}
